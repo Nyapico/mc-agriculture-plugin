@@ -1,0 +1,130 @@
+# 作物定義
+#   stage-state-indices : 各ステージの BlockForge ステートインデックス（0..31、全作物で重複禁止）
+#                         リソースパックの tripwire バリアントと厳密に一致させること。
+#                         要素数がそのままステージ数になる（4固定ではない）
+#   growth-chance       : ランダムティック採択時に成功1回を積む確率（0<x<=1）
+#   growth-steps        : 1段階進むのに必要な成功回数（1以上、既定1）。肥料1個も成功1回ぶん
+#   min-light           : 成長に必要な最低明るさ（0..15）
+#   harvest-produce     : 収穫時の収穫物個数の範囲
+#   break-drops-produce : 最終段階で破壊した場合に収穫物も落とすか
+#
+# 2026-08-26: 全作物を「植えたばかり(stage0)」「成長済み(stage1)」の2段階にした。
+#   - 中間の2段階を削ったぶん成長回数が 3回→1回 になるので、当初は growth-chance を
+#     約 1/3 にして平均だけ揃えていた。しかし1回の当たりで一気に育つためばらつきが大きく
+#     「植えて1分で育った」が 4本に1本起きた（2026-09-06 報告）。
+#   - 2026-09-06: growth-steps: 3 を入れ、growth-chance を 4段階時代の値に戻した。
+#   - 2026-09-23（1.4.0）: 農業レベル導入に合わせ growth-chance を全作物 1/1.5 に下げた。
+#     Lv100 で ×1.5 が掛かり、上限で 9/06 時点の速さに戻る（config.yml の levels.bonus）。
+#     見た目は2段階のまま、収穫までに成功3回が要るので時間のばらつきは4段階時代と同じ。
+#     稲・大豆は 2段階しか無かったので 3倍した値
+#   - 各作物の stage0 と最終段階の index は 4段階時代のまま据え置いた。
+#     こうすると既にワールドに植わっている「植えたばかり」「成長済み」のブロックは
+#     そのまま動き続ける（壊れるのは中間段階のブロックだけ）
+#   - 空いた枠のうち 1,2 を rice、5,6 を soybean に割り当てた
+#
+# ステート割当て（0..31）:
+#   0,3   tomato        1,2   rice          4,7   corn          5,6   soybean
+#   8,11  cucumber      12,15 eggplant      16,19 cabbage       20,23 broccoli
+#   24,27 sweet_potato  28,31 onion
+#   空き: 9,10,13,14,17,18,21,22,25,26,29,30（2段階作物をあと6種追加できる）
+crops:
+  tomato:
+    display-name: "トマト"
+    seed-item: tomato_seeds
+    produce-item: tomato
+    stage-state-indices: [0, 3]
+    growth-chance: 0.233
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  rice:
+    display-name: "稲"
+    seed-item: rice_seeds
+    produce-item: rice
+    stage-state-indices: [1, 2]
+    growth-chance: 0.160
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  corn:
+    display-name: "トウモロコシ"
+    seed-item: corn_seeds
+    produce-item: corn
+    stage-state-indices: [4, 7]
+    growth-chance: 0.147
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  soybean:
+    display-name: "大豆"
+    seed-item: soybean_seeds
+    produce-item: soybean
+    stage-state-indices: [5, 6]
+    growth-chance: 0.180
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  cucumber:
+    display-name: "きゅうり"
+    seed-item: cucumber_seeds
+    produce-item: cucumber
+    stage-state-indices: [8, 11]
+    growth-chance: 0.213
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  eggplant:
+    display-name: "ナス"
+    seed-item: eggplant_seeds
+    produce-item: eggplant
+    stage-state-indices: [12, 15]
+    growth-chance: 0.167
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  cabbage:
+    display-name: "キャベツ"
+    seed-item: cabbage_seeds
+    produce-item: cabbage
+    stage-state-indices: [16, 19]
+    growth-chance: 0.133
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  broccoli:
+    display-name: "ブロッコリー"
+    seed-item: broccoli_seeds
+    produce-item: broccoli
+    stage-state-indices: [20, 23]
+    growth-chance: 0.120
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  sweet_potato:
+    display-name: "サツマイモ"
+    seed-item: sweet_potato_seeds
+    produce-item: sweet_potato
+    stage-state-indices: [24, 27]
+    growth-chance: 0.100
+    growth-steps: 3
+    min-light: 7
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true
+  onion:
+    display-name: "玉ねぎ"
+    seed-item: onion_seeds
+    produce-item: onion
+    stage-state-indices: [28, 31]
+    growth-chance: 0.187
+    growth-steps: 3
+    min-light: 9
+    harvest-produce: {min: 2, max: 4}
+    break-drops-produce: true

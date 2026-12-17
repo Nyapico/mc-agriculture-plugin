@@ -1,0 +1,15 @@
+# ビルド成果物
+out/
+build/
+target/
+.gradle/
+*.class
+*.jar
+*.jar.orig
+
+# エディタ / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

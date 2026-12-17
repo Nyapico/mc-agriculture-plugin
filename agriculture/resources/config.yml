@@ -1,0 +1,73 @@
+# Agriculture 設定
+
+# 草・背の高い草・シダを壊したときに種がドロップする確率（0.0〜1.0）
+grass-seed-chance: 0.07
+
+# 草からドロップする種の候補作物ID（等確率で1種選ばれる）
+grass-seed-crops:
+  - tomato
+  - rice
+  - corn
+  - soybean
+  - cucumber
+  - eggplant
+  - cabbage
+  - broccoli
+  - sweet_potato
+  - onion
+
+# ------------------------------------------------------------------
+# 農業レベル（1.4.0〜）
+#   独自作物を収穫すると経験値が入り、レベルに応じて
+#   ・追加ドロップの抽選（収穫者のレベル）
+#   ・成長の加速（植えた人のレベル）
+#   が付く。この節は /agri reload では読み直さない（DB 接続を持つため）。
+# ------------------------------------------------------------------
+levels:
+  enabled: true
+  max-level: 100
+
+  # 次のレベルまでに必要な経験値 = a*Lv^3 + b*Lv^2 + c（式は FishingSystem と同じ。係数は農業向けに軽い）
+  #   釣りの係数（0.6 / 15 / 120）だと累計 1,964 万 exp で、収穫 3 exp では届かない
+  #   この既定値: Lv1→2: 2 / Lv10→11: 37 / Lv50→51: 1,877 / Lv99→100: 12,155
+  #   累計: Lv10 ≈ 110 exp（収穫 36 回）/ Lv50 ≈ 2.5 万（8,400 回）/ Lv100 ≈ 33 万（11 万回）
+  curve-cubic:
+    a: 0.01
+    b: 0.25
+    c: 2
+
+  # 収穫 1 回で入る経験値。by-crop に無い作物は default
+  exp:
+    default: 3
+    by-crop:
+      tomato: 3
+      rice: 4
+      corn: 4
+      soybean: 3
+      cucumber: 3
+      eggplant: 4
+      cabbage: 5
+      broccoli: 5
+      sweet_potato: 6
+      onion: 3
+
+  bonus:
+    # 追加ドロップ: (Lv-1) × この値 の確率で +1 を max-extra-drops 回まで抽選
+    #   0.005 なら Lv100 で 49.5% × 2 回 ＝ 平均 +0.99 個
+    extra-drop-chance-per-level: 0.005
+    max-extra-drops: 2
+    # 成長確率の倍率。Lv1 で 1.0、max-level でこの値（間は直線）
+    #   crops.yml の growth-chance を 1.4.0 で 1/1.5 に下げたので、Lv100 で元の速さに戻る
+    growth-multiplier-at-max: 1.5
+
+  # hub / main / sigen で共有するため MySQL に置く（テーブル agriculture_levels は自動作成）
+  database:
+    host: 127.0.0.1
+    port: 3306
+    name: minecraft
+    username: root
+    password: ''
+    useSSL: false
+    allowPublicKeyRetrieval: true
+    charset: UTF-8
+    serverTimezone: Asia/Tokyo

@@ -1,0 +1,13 @@
+# BlockForge 設定
+
+# 疑似ランダムティックの周期（tick）
+tick-interval-ticks: 100
+
+# 1周期あたり、カスタムブロック1個の tickHandler が呼ばれる確率（0.0 - 1.0）
+tick-chance: 0.3
+
+# /blockforge repair の走査速度（1tickあたりのチャンク数）。
+# 大きくすると速く終わるが、ディスクからのチャンク読み込みが増えてTPSに響く。
+# 人が少ない時間帯なら 16 程度まで上げてよい。
+repair:
+  chunks-per-tick: 4

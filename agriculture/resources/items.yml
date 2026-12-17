@@ -1,0 +1,114 @@
+# カスタムアイテム定義
+#   name        : 表示名（ITEM_NAME コンポーネント）
+#   model       : ITEM_MODEL キー（リソースパックの assets/agriculture/items/<name>.json に対応）
+#   food        : 食料の場合のみ。nutrition(満腹度) / saturation(隠し満腹度)
+#   eat-seconds : 食べるのにかかる秒数（food がある場合のみ有効）
+#   effects     : 食べたときに付与する効果（food がある場合のみ有効）
+items:
+  tomato_seeds:
+    name: "トマトの種"
+    model: "agriculture:tomato_seeds"
+  tomato:
+    name: "トマト"
+    model: "agriculture:tomato"
+    food:
+      nutrition: 4
+      saturation: 2.4
+    eat-seconds: 1.6
+  corn_seeds:
+    name: "トウモロコシの種"
+    model: "agriculture:corn_seeds"
+  corn:
+    name: "トウモロコシ"
+    model: "agriculture:corn"
+    food:
+      nutrition: 6
+      saturation: 3.6
+    eat-seconds: 1.6
+  cucumber_seeds:
+    name: "きゅうりの種"
+    model: "agriculture:cucumber_seeds"
+  cucumber:
+    name: "きゅうり"
+    model: "agriculture:cucumber"
+    food:
+      nutrition: 3
+      saturation: 1.8
+    eat-seconds: 1.2
+  eggplant_seeds:
+    name: "ナスの種"
+    model: "agriculture:eggplant_seeds"
+  eggplant:
+    name: "ナス"
+    model: "agriculture:eggplant"
+    food:
+      nutrition: 4
+      saturation: 2.4
+    eat-seconds: 1.6
+  cabbage_seeds:
+    name: "キャベツの種"
+    model: "agriculture:cabbage_seeds"
+  cabbage:
+    name: "キャベツ"
+    model: "agriculture:cabbage"
+    food:
+      nutrition: 4
+      saturation: 2.8
+    eat-seconds: 1.6
+  broccoli_seeds:
+    name: "ブロッコリーの種"
+    model: "agriculture:broccoli_seeds"
+  broccoli:
+    name: "ブロッコリー"
+    model: "agriculture:broccoli"
+    food:
+      nutrition: 5
+      saturation: 3.6
+    eat-seconds: 1.6
+  sweet_potato_seeds:
+    name: "サツマイモの種"
+    model: "agriculture:sweet_potato_seeds"
+  sweet_potato:
+    name: "サツマイモ"
+    model: "agriculture:sweet_potato"
+    food:
+      nutrition: 6
+      saturation: 4.8
+    eat-seconds: 1.6
+  onion_seeds:
+    name: "玉ねぎの種"
+    model: "agriculture:onion_seeds"
+  onion:
+    name: "玉ねぎ"
+    model: "agriculture:onion"
+    food:
+      nutrition: 3
+      saturation: 1.8
+    eat-seconds: 1.2
+  # 2026-08-26 追加。稲・大豆。
+  # rice_seeds / soybean_seeds のテクスチャは未受領のため、リソースパックに
+  # textures/item/rice_seeds.png と soybean_seeds.png がまだ無い。
+  # 受け取った PNG をそこへ置けば表示される（それまで種は紫黒で出る）。
+  rice_seeds:
+    name: "稲の種"
+    model: "agriculture:rice_seeds"
+  rice:
+    name: "稲"
+    model: "agriculture:rice"
+    food:
+      nutrition: 3
+      saturation: 1.8
+    eat-seconds: 1.2
+  soybean_seeds:
+    name: "大豆の種"
+    model: "agriculture:soybean_seeds"
+  soybean:
+    name: "大豆"
+    model: "agriculture:soybean"
+    food:
+      nutrition: 2
+      saturation: 1.2
+    eat-seconds: 1.2
+  fertilizer:
+    name: "肥料"
+    model: "agriculture:fertilizer"

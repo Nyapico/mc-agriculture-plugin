@@ -1,0 +1,32 @@
+name: Agriculture
+version: 1.4.0
+api-version: '1.21'
+main: com.syatiku.agriculture.AgriculturePlugin
+description: BlockForge 上に構築されたカスタム農業システム
+author: Nyapico_
+depend: [BlockForge]
+
+commands:
+  agri:
+    description: Agriculture の管理コマンド
+    usage: |
+      /agri give <itemId> [player] [amount] - カスタムアイテムを渡す
+      /agri list - アイテムID・作物IDの一覧を表示
+      /agri reload - 設定を再読込
+      /agri level [player] - 農業レベルを表示
+      /agri level set|add <player> <exp> - 農業レベルの経験値を操作
+    permission: agriculture.use
+
+permissions:
+  agriculture.use:
+    description: /agri コマンドの使用
+    default: true
+  agriculture.give:
+    description: /agri give の使用
+    default: op
+  agriculture.reload:
+    description: /agri reload の使用
+    default: op
+  agriculture.level.admin:
+    description: /agri level set|add の使用
+    default: op

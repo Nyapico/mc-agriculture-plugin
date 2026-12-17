@@ -1,0 +1,16 @@
+name: BlockForge
+version: 1.1.4
+main: com.syatiku.blockforge.BlockForgePlugin
+api-version: '1.21'
+author: Nyapico_
+description: tripwireのステートを利用したカスタムブロックエンジン
+commands:
+  blockforge:
+    description: BlockForge の管理コマンド
+    usage: /blockforge repair <world|*|here> ...
+    aliases: [bf]
+    permission: blockforge.admin
+permissions:
+  blockforge.admin:
+    description: BlockForge の管理コマンドを使える
+    default: op
